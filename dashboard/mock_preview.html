@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Discovery Assistant — UI/UX Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* CSS copy from index.html with some refinements for preview */
+    :root {
+      --bg-primary: #0a0a1a; --bg-secondary: #12122a; --bg-card: #1a1a3e; --bg-card-hover: #222252;
+      --border: #2a2a5e; --text-primary: #e8e8f0; --text-secondary: #9090b0; --text-muted: #606080;
+      --accent-primary: #667eea; --accent-primary-glow: rgba(102, 126, 234, 0.3);
+      --accent-green: #2ed573; --accent-green-bg: rgba(46, 213, 115, 0.12);
+      --accent-amber: #f0a500; --accent-amber-bg: rgba(240, 165, 0, 0.12);
+      --accent-red: #ff4757; --accent-red-bg: rgba(255, 71, 87, 0.12);
+      --accent-blue: #3742fa; --accent-blue-bg: rgba(55, 66, 250, 0.12);
+      --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px;
+      --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3); --shadow-glow: 0 0 30px var(--accent-primary-glow);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: var(--bg-secondary); border-right: 1px solid var(--border); padding: 24px 16px; position: fixed; top: 0; left: 0; bottom: 0; }
+    .main { flex: 1; margin-left: 260px; padding: 32px; }
+    .logo { display: flex; align-items: center; gap: 12px; padding: 0 8px 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .logo-icon { width: 40px; height: 40px; background: var(--gradient-main); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: var(--shadow-glow); }
+    .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); cursor: pointer; transition: var(--transition); font-size: 14px; margin-bottom: 4px; }
+    .nav-item.active { background: var(--accent-primary-glow); color: var(--accent-primary); font-weight: 600; }
+    .page-header { margin-bottom: 32px; }
+    .page-header h1 { font-size: 28px; font-weight: 800; background: var(--gradient-main); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 32px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; }
+    .stat-label { font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; margin-bottom: 8px; }
+    .stat-value { font-size: 32px; font-weight: 800; }
+    .section { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 24px; overflow: hidden; }
+    .section-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .job-item { padding: 16px 24px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+    .job-score-badge { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid; }
+    .job-score-badge.high { background: var(--accent-green-bg); color: var(--accent-green); border-color: var(--accent-green); }
+    .job-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .job-meta { font-size: 13px; color: var(--text-secondary); display: flex; gap: 12px; }
+    .skill-tag { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--accent-primary-glow); color: var(--accent-primary); margin-top: 8px; display: inline-block; margin-right: 4px; }
+    .badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+    .badge-green { background: var(--accent-green-bg); color: var(--accent-green); }
+    .btn-primary { background: var(--gradient-main); color: white; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <nav class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">🎯</div>
+        <div>
+          <div style="font-weight: 700;">Job Discovery</div>
+          <div style="font-size: 11px; color: var(--text-muted);">AI Assistant</div>
+        </div>
+      </div>
+      <div class="nav-item active">📊 Dashboard</div>
+      <div class="nav-item">💼 Job Feed</div>
+      <div class="nav-item">📋 Applications</div>
+      <div class="nav-item">🔄 Run History</div>
+      <div class="nav-item">👤 Profile</div>
+    </nav>
+    <main class="main">
+      <div class="page-header">
+        <h1>Dashboard Preview</h1>
+        <p style="color: var(--text-secondary);">Mock state showing the potential of your automation</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Scanned Today</div><div class="stat-value" style="color:var(--accent-primary)">142</div></div>
+        <div class="stat-card"><div class="stat-label">Shortlisted</div><div class="stat-value" style="color:var(--accent-green)">8</div></div>
+        <div class="stat-card"><div class="stat-label">Needs Review</div><div class="stat-value" style="color:var(--accent-amber)">12</div></div>
+        <div class="stat-card"><div class="stat-label">Applications</div><div class="stat-value" style="color:var(--accent-blue)">5</div></div>
+      </div>
+      <div class="section">
+        <div class="section-header"><h2>🏆 Top Matches</h2></div>
+        <div class="job-item">
+          <div class="job-score-badge high">94%</div>
+          <div class="job-info">
+            <h3>Senior Full Stack Engineer (AI Integration)</h3>
+            <div class="job-meta"><span>🏢 OpenAI</span> <span>📍 San Francisco (Remote)</span> <span>💰 $180k - $250k</span></div>
+            <div class="skill-tags"><span class="skill-tag">TypeScript</span><span class="skill-tag">Node.js</span><span class="skill-tag">React</span><span class="skill-tag">LLM Orchestration</span></div>
+          </div>
+          <div style="text-align: right;"><span class="badge badge-green">High Priority</span><br><br><a href="#" class="btn-primary">Apply Now →</a></div>
+        </div>
+        <div class="job-item">
+          <div class="job-score-badge high" style="color:var(--accent-amber); border-color:var(--accent-amber); background:var(--accent-amber-bg)">88%</div>
+          <div class="job-info">
+            <h3>Staff Engineer - Platform Team</h3>
+            <div class="job-meta"><span>🏢 Stripe</span> <span>📍 Global (Remote)</span> <span>💰 Competitive</span></div>
+            <div class="skill-tags"><span class="skill-tag">System Design</span><span class="skill-tag">PostgreSQL</span><span class="skill-tag">Distributed Systems</span></div>
+          </div>
+          <div style="text-align: right;"><span class="badge" style="background:var(--accent-amber-bg); color:var(--accent-amber)">Human Review</span><br><br><a href="#" class="btn-primary">Apply Now →</a></div>
+        </div>
+      </div>
+      <div class="section" style="padding: 24px;">
+        <h2 style="font-size: 16px; margin-bottom: 16px;">🧠 AI Insights</h2>
+        <div style="background: var(--bg-primary); padding: 16px; border-radius: 10px; font-size: 14px; border: 1px solid var(--border);">
+          <p style="color: var(--accent-primary); font-weight: 600; margin-bottom: 8px;">Automated Recommendation:</p>
+          <p>"Based on your core skills in <b>TypeScript</b> and <b>Distributed Systems</b>, the OpenAI role is a <b>94% match</b>. I have already drafted a cover letter emphasizing your 4 years of experience and prepared 3 screening answers regarding system scalability."</p>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

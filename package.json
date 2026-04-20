@@ -1,0 +1,48 @@
+{
+  "name": "job-discovery-assistant",
+  "version": "1.0.0",
+  "description": "Compliant job discovery and application assistant with daily scheduling",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "pipeline": "tsx src/pipeline/run-once.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/db/seed.ts",
+    "dashboard": "open http://localhost:3000"
+  },
+  "keywords": [
+    "job-search",
+    "linkedin",
+    "automation",
+    "compliance"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.88.0",
+    "@types/ws": "^8.18.1",
+    "bullmq": "^5.73.4",
+    "crypto-js": "^4.2.0",
+    "dotenv": "^17.4.1",
+    "drizzle-orm": "^0.45.2",
+    "ioredis": "^5.10.1",
+    "node-cron": "^4.2.1",
+    "nodemailer": "^8.0.5",
+    "openai": "^6.34.0",
+    "postgres": "^3.4.9",
+    "uuid": "^13.0.0",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "@types/node": "^25.6.0",
+    "@types/node-cron": "^3.0.11",
+    "@types/nodemailer": "^8.0.0",
+    "@types/uuid": "^10.0.0",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
